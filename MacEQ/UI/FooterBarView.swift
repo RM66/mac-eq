@@ -20,11 +20,6 @@ struct FooterBarView: View {
 
             Spacer()
 
-            Text(statusText)
-                .font(.caption2)
-                .foregroundStyle(statusColor)
-                .lineLimit(1)
-
             Button {
                 showsKeyboardHelp.toggle()
             } label: {
@@ -48,29 +43,5 @@ struct FooterBarView: View {
         )
     }
 
-    private var statusText: String {
-        switch controller.engineState {
-        case .running:
-            return "Processing"
-        case .waitingForAudio:
-            return "Waiting"
-        case .probing:
-            return "Checking access"
-        case .permissionNeeded:
-            return "Permission needed"
-        case .idle:
-            return controller.activeProfile.isEnabled && !controller.activeProfile.isFlat ? "Starting" : "Bypassed"
-        case .unsupportedDevice(let message), .error(let message):
-            return message
-        }
-    }
 
-    private var statusColor: Color {
-        switch controller.engineState {
-        case .permissionNeeded, .unsupportedDevice, .error:
-            return EQDesignTokens.warningOrange
-        default:
-            return EQDesignTokens.secondaryText
-        }
-    }
 }

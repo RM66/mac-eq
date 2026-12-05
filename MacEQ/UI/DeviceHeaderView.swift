@@ -40,7 +40,7 @@ struct DeviceHeaderView: View {
         let rateText = rate.truncatingRemainder(dividingBy: 1) == 0
             ? String(format: "%.0f kHz", rate)
             : String(format: "%.1f kHz", rate)
-        return "\(rateText) • \(controller.engineState.userFacingDescription)"
+        return "\(rateText) • \(controller.activeProfile.requiresProcessing ? "Active" : "Bypassed")"
     }
 
 }
