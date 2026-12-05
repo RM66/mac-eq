@@ -60,12 +60,11 @@ public enum BandMode: String, Codable, CaseIterable, Hashable, Sendable {
     }
 
     public func filterFrequency(at index: Int) -> Double {
-        let frequencies = frequenciesHz
         switch filterKind(at: index) {
         case .lowShelf:
-            return (frequencies[0] * frequencies[1]).squareRoot()
+            return (frequency(at: 0) * frequency(at: 1)).squareRoot()
         case .highShelf:
-            return (frequencies[bandCount - 1] * frequencies[bandCount - 2]).squareRoot()
+            return (frequency(at: bandCount - 1) * frequency(at: bandCount - 2)).squareRoot()
         case .peaking:
             return frequency(at: index)
         }

@@ -118,7 +118,6 @@ private enum FloatBufferAccess {
 
 final class ProcessTapAudioEngine: @unchecked Sendable {
     private let controlQueue = DispatchQueue(label: "com.github.RM66.MacEQ.audio-engine-control", qos: .userInitiated)
-    private let ioQueue = DispatchQueue(label: "com.github.RM66.MacEQ.audio-io", qos: .userInteractive)
     private let logger = Logger(subsystem: "com.github.RM66.MacEQ", category: "ProcessTapAudioEngine")
     private let parameterBuffer: TripleBuffer<EQParameterSnapshot>
 
@@ -311,6 +310,7 @@ final class ProcessTapAudioEngine: @unchecked Sendable {
             do {
                 try self.startActivePipeline(device: device, generation: generation)
             } catch {
+                self.teardownPipelineLocked()
                 self.publishState(.error(error.localizedDescription))
             }
         }
@@ -405,7 +405,7 @@ final class ProcessTapAudioEngine: @unchecked Sendable {
 
         let currentGeneration = generation
         let callbackDevice = device
-        status = AudioDeviceCreateIOProcIDWithBlock(&ioProcID, aggregateDeviceID, ioQueue) { [weak self] _, inputData, _, outputData, _ in
+        status = AudioDeviceCreateIOProcIDWithBlock(&ioProcID, aggregateDeviceID, nil) { [weak self] _, inputData, _, outputData, _ in
             guard let self else {
                 FloatBufferAccess.zero(outputData)
                 return
@@ -416,14 +416,13 @@ final class ProcessTapAudioEngine: @unchecked Sendable {
                 processor: processor,
                 generation: currentGeneration
             )
-            if useDSP {
-                if self.callbackFrameCount.load(ordering: .relaxed) == 1 {
+            if wasSilent {
+                if useDSP {
                     self.activeDidReceiveAudio(generation: currentGeneration)
+                } else {
+                    self.probeDidReceiveAudio(device: callbackDevice, generation: currentGeneration)
                 }
-            } else if self.nonSilentFrameCount.load(ordering: .relaxed) == 1 {
-                self.probeDidReceiveAudio(device: callbackDevice, generation: currentGeneration)
             }
-            _ = wasSilent
         }
         guard status == noErr, ioProcID != nil else {
             throw ProcessTapEngineError.osStatus(status, "AudioDeviceCreateIOProcIDWithBlock")
@@ -505,9 +504,11 @@ final class ProcessTapAudioEngine: @unchecked Sendable {
                 }
             }
             if probeSawNonZero {
+                let hadNonZero = nonSilentFrameCount.load(ordering: .relaxed) > 0
                 nonSilentFrameCount.add(1, ordering: .relaxed)
+                return !hadNonZero
             }
-            return !probeSawNonZero
+            return false
         }
 
         let effectiveInputChannels: Int
@@ -543,9 +544,11 @@ final class ProcessTapAudioEngine: @unchecked Sendable {
         )
 
         if sawNonZero {
+            let hadNonZero = nonSilentFrameCount.load(ordering: .relaxed) > 0
             nonSilentFrameCount.add(1, ordering: .relaxed)
+            return !hadNonZero
         }
-        return !sawNonZero
+        return false
     }
 
     private func hasActiveOutputProcesses() -> Bool {

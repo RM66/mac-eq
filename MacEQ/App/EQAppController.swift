@@ -76,6 +76,9 @@ final class EQAppController {
         guard let activeDevice, activeProfile.isEnabled else { return }
         if engineState == .idle {
             engine.start(for: activeDevice)
+            if !activeProfile.requiresProcessing {
+                evaluateProcessingRequirement()
+            }
         }
     }
 
@@ -156,7 +159,9 @@ final class EQAppController {
 
     private func handleDeviceChange(_ descriptor: AudioDeviceDescriptor?) {
         flushSaveSynchronously()
+        let previousIdentifier = activeDevice?.identifier
         activeDevice = descriptor
+        let deviceChanged = previousIdentifier != descriptor?.identifier
 
         guard let descriptor else {
             activeProfile = DeviceEQProfile(deviceKey: "unknown", lastKnownName: "No Output Device")
@@ -177,7 +182,12 @@ final class EQAppController {
         profilesDocument.profiles[key] = activeProfile
         publishSnapshot()
         updateCurve()
-        evaluateProcessingRequirement()
+        if deviceChanged, !activeProfile.requiresProcessing {
+            idleTeardownTask?.cancel()
+            engine.stop()
+        } else {
+            evaluateProcessingRequirement()
+        }
         scheduleSave()
     }
 

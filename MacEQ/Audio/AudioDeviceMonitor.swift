@@ -10,6 +10,7 @@ final class AudioDeviceMonitor: @unchecked Sendable {
     private var observedDeviceID = AudioObjectID.unknown
     private var refreshWorkItem: DispatchWorkItem?
     private var isStarted = false
+    private var lastPublishedDescriptor: AudioDeviceDescriptor?
     private var handler: (AudioDeviceDescriptor?) -> Void
 
     init(handler: @escaping (AudioDeviceDescriptor?) -> Void) {
@@ -74,7 +75,6 @@ final class AudioDeviceMonitor: @unchecked Sendable {
         let selectors: [(AudioObjectPropertySelector, AudioObjectPropertyScope)] = [
             (kAudioDevicePropertyDataSource, kAudioDevicePropertyScopeOutput),
             (kAudioDevicePropertyNominalSampleRate, kAudioObjectPropertyScopeGlobal),
-            (kAudioDevicePropertyActualSampleRate, kAudioObjectPropertyScopeGlobal),
             (kAudioDevicePropertyStreams, kAudioDevicePropertyScopeOutput),
             (kAudioDevicePropertyStreamConfiguration, kAudioDevicePropertyScopeOutput),
             (kAudioDevicePropertyDeviceIsAlive, kAudioObjectPropertyScopeGlobal),
@@ -115,6 +115,8 @@ final class AudioDeviceMonitor: @unchecked Sendable {
             }
         }
 
+        guard descriptor != lastPublishedDescriptor else { return }
+        lastPublishedDescriptor = descriptor
         let result = descriptor
         callbackQueue.async {
             self.handler(result)

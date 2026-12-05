@@ -10,6 +10,10 @@ struct EqualizerPopoverView: View {
 
             if controller.engineState.isPermissionIssue {
                 PermissionBannerView(controller: controller)
+            } else if case .error(let message) = controller.engineState {
+                EngineErrorBannerView(message: message, controller: controller)
+            } else if case .unsupportedDevice(let message) = controller.engineState {
+                EngineErrorBannerView(message: message, controller: controller)
             }
 
             ModeControlsBarView(controller: controller)
@@ -31,6 +35,26 @@ struct EqualizerPopoverView: View {
         .onAppear {
             controller.refreshLaunchAtLoginStatus()
         }
+    }
+}
+
+struct EngineErrorBannerView: View {
+    let message: String
+    let controller: EQAppController
+
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(systemName: "exclamationmark.triangle.fill")
+                .foregroundStyle(EQDesignTokens.warningOrange)
+            Text(message)
+                .font(.caption)
+                .lineLimit(2)
+            Spacer()
+            Button("Retry") { controller.retryAudioEngine() }
+                .controlSize(.small)
+        }
+        .padding(10)
+        .background(EQDesignTokens.warningOrange.opacity(0.12), in: RoundedRectangle(cornerRadius: 10, style: .continuous))
     }
 }
 

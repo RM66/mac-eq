@@ -95,7 +95,17 @@ extension AudioObjectID {
         scope: AudioObjectPropertyScope = kAudioObjectPropertyScopeGlobal,
         element: AudioObjectPropertyElement = kAudioObjectPropertyElementMain
     ) throws -> String {
-        try read(selector, scope: scope, element: element, defaultValue: "" as CFString) as String
+        var address = AudioObjectPropertyAddress(mSelector: selector, mScope: scope, mElement: element)
+        var dataSize = UInt32(MemoryLayout<Unmanaged<CFString>>.size)
+        var value: Unmanaged<CFString>?
+        let status = withUnsafeMutablePointer(to: &value) { pointer in
+            AudioObjectGetPropertyData(self, &address, 0, nil, &dataSize, pointer)
+        }
+        guard status == noErr else {
+            throw CoreAudioHelperError.osStatus(status, "AudioObjectGetPropertyData(string \(selector))")
+        }
+        guard let retainedValue = value?.takeRetainedValue() else { return "" }
+        return retainedValue as String
     }
 
     func readObjectIDArray(_ selector: AudioObjectPropertySelector) throws -> [AudioObjectID] {
@@ -237,7 +247,7 @@ extension AudioObjectID {
             identifier: identifier,
             name: (try? readDeviceName()) ?? "Unknown Output",
             transportType: try? readTransportType(),
-            sampleRate: actualSampleRate > 1_000 ? actualSampleRate : nominalSampleRate,
+            sampleRate: nominalSampleRate,
             outputChannelCount: Swift.max(1, (try? readOutputChannelCount()) ?? 2)
         )
     }
