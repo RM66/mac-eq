@@ -236,7 +236,7 @@ final class ProcessTapAudioEngine: @unchecked Sendable {
             let nonSilent = self.nonSilentFrameCount.load(ordering: .relaxed)
             let activeOutput = self.hasActiveOutputProcesses()
             self.logger.info("Probe watchdog: callbacks=\(callbacks), nonSilent=\(nonSilent), activeOutput=\(activeOutput)")
-            let outputActivityLikely = activeOutput || callbacks > 10
+            let outputActivityLikely = activeOutput
             if callbacks > 0, nonSilent == 0, outputActivityLikely {
                 self.teardownPipelineLocked()
                 self.publishState(.permissionNeeded)
@@ -255,7 +255,7 @@ final class ProcessTapAudioEngine: @unchecked Sendable {
             guard let self, self.generation == generation, self.phase == .probe else { return }
             let callbacks = self.callbackFrameCount.load(ordering: .relaxed)
             let nonSilent = self.nonSilentFrameCount.load(ordering: .relaxed)
-            let outputActivityLikely = self.hasActiveOutputProcesses() || callbacks > 10
+            let outputActivityLikely = self.hasActiveOutputProcesses()
             if outputActivityLikely, callbacks == 0 || (callbacks > 0 && nonSilent == 0) {
                 self.teardownPipelineLocked()
                 self.publishState(.permissionNeeded)
@@ -291,10 +291,10 @@ final class ProcessTapAudioEngine: @unchecked Sendable {
                 if self.state != .waitingForAudio {
                     self.publishState(.waitingForAudio)
                 }
-            } else if callbackDelta > 10, nonSilentDelta == 0 {
-                self.teardownPipelineLocked()
-                self.publishState(.permissionNeeded)
-                return
+            } else if nonSilentDelta == 0 {
+                if self.state != .waitingForAudio {
+                    self.publishState(.waitingForAudio)
+                }
             } else if self.state != .running {
                 self.publishState(.running)
             }

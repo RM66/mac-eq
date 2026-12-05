@@ -83,7 +83,7 @@ To reset the privacy permission while debugging:
 tccutil reset AudioCapture com.github.RM66.MacEQ
 ```
 
-Process Tap creation can succeed even when capture permission is denied. In that case the tap can deliver silence with no error. MacEQ therefore treats sustained zero input while audio is active as a permission failure, tears down the tap to restore normal audio, and shows the permission banner.
+Process Tap creation can succeed even when capture permission is denied. In that case the tap can deliver silence with no error. During the initial access probe MacEQ uses independent output-process activity to distinguish likely permission denial from simply having no audio playing. Once audio access has been confirmed, silent input is treated as silence rather than a permission failure.
 
 ## Packaging a release zip
 
