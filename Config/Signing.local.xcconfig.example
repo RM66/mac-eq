@@ -1,0 +1,8 @@
+// Copy this file to Signing.local.xcconfig and edit for your machine.
+// A stable signing identity is recommended so macOS privacy permission survives rebuilds.
+// Examples:
+// CODE_SIGN_IDENTITY = Apple Development
+// DEVELOPMENT_TEAM = ABCDEFGHIJ
+//
+// If no development certificate is available, leave the file empty or use:
+// CODE_SIGN_IDENTITY = -

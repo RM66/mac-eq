@@ -1,0 +1,18 @@
+// Shared build settings for MacEQ.
+// To use a stable personal signing certificate, copy Signing.local.xcconfig.example
+// to Signing.local.xcconfig and adjust it locally. The local file is gitignored.
+
+#include? "Signing.local.xcconfig"
+
+PRODUCT_BUNDLE_IDENTIFIER = com.github.RM66.MacEQ
+PRODUCT_NAME = MacEQ
+SDKROOT = macosx
+MACOSX_DEPLOYMENT_TARGET = 26.0
+SWIFT_VERSION = 6.0
+INFOPLIST_FILE = MacEQ/Resources/Info.plist
+GENERATE_INFOPLIST_FILE = NO
+CODE_SIGN_ENTITLEMENTS = MacEQ/MacEQ.entitlements
+CODE_SIGN_STYLE = Automatic
+ENABLE_APP_SANDBOX = NO
+ENABLE_HARDENED_RUNTIME = YES
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon

@@ -1,0 +1,372 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0F8AF6D69C134F9DB3A88916 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B53D28C1F7F4A0EB4C1BBFD /* AppDelegate.swift */; };
+		2C51008A612C46E8B12DBCE6 /* EQAppController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C398C4E0B83549FBA017AF8C /* EQAppController.swift */; };
+		272D21D58B67410EB49FB567 /* MacEQApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = B33EA006243544DD915DA225 /* MacEQApp.swift */; };
+		BD0B6983887F44D5980ACE5B /* AudioDeviceMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11AED2E4DA434CFDBDDE0B0D /* AudioDeviceMonitor.swift */; };
+		E897C03D22C2401AA0411A42 /* AudioEngineState.swift in Sources */ = {isa = PBXBuildFile; fileRef = E81C580D705640428925E581 /* AudioEngineState.swift */; };
+		168D5E8021A74714B772ECCC /* CoreAudioHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B32B221818C42DF8E717CEC /* CoreAudioHelpers.swift */; };
+		785F9CBBD7AB497FAF7DCEBB /* ProcessTapAudioEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E95EB9E028EC4E5A81E779E9 /* ProcessTapAudioEngine.swift */; };
+		78AA53573123408FB41D6CE8 /* LaunchAtLoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FADC50677F0949229A0C78B4 /* LaunchAtLoginService.swift */; };
+		4B15B9E8C1CF4ADD9D41E942 /* BandValueTextField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 304ACB3D410A4BD9B7A8F5D8 /* BandValueTextField.swift */; };
+		53052E81DA8D408FAA45DDF7 /* DeviceHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1C2B262520A4AD99AE79276 /* DeviceHeaderView.swift */; };
+		F01B36E6999C4655A5800EC1 /* EQCurveView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2B0B485202C4715A7BEDFEB /* EQCurveView.swift */; };
+		174B0BC58EC34359854BCED9 /* EQDesignTokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = D947D595D620474EAD7C83F7 /* EQDesignTokens.swift */; };
+		520CF76737FC441C8CC02E66 /* EQSlidersBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FB100E5781C3492DA071B7F2 /* EQSlidersBankView.swift */; };
+		B78CBAB878DF4B5F854FDED8 /* EqualizerPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EEAD40133954BEA8F4F0685 /* EqualizerPopoverView.swift */; };
+		0580B7FAD5134917AEED6A3A /* FooterBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD24BFD8605F4D5AAD96131A /* FooterBarView.swift */; };
+		F96939783A6A4F9ABD8E8067 /* MenuBarIconView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D88D9379BEF429590DB7D1C /* MenuBarIconView.swift */; };
+		01E41C8FD5FD486FB77C4762 /* ModeControlsBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0761E8ADB43046C18D853206 /* ModeControlsBarView.swift */; };
+		FF8FEA2FAA954749B70AE9A3 /* PermissionBannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F24297D8632E4380B30B0348 /* PermissionBannerView.swift */; };
+		1CC2F4A2853147BB8AC6EE93 /* VerticalEQSlider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 37C90CFAAD5F4E1FA60C2284 /* VerticalEQSlider.swift */; };
+		37C5D36BE5474BB5A43699CC /* MacEQCore in Frameworks */ = {isa = PBXBuildFile; productRef = 2126DFFCD10C41539D2FDFFF /* MacEQCore */; };
+		132D86D5DCCE451D98FAC0AB /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 9AFBD27114554956965AC386 /* Assets.xcassets */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		23A0C59101E2444E8C2A5302 /* Shared.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Shared.xcconfig; sourceTree = "<group>"; };
+		526C2CE4C36447338790DB1A /* Signing.local.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Signing.local.xcconfig.example; sourceTree = "<group>"; };
+		7B53D28C1F7F4A0EB4C1BBFD /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		C398C4E0B83549FBA017AF8C /* EQAppController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EQAppController.swift; sourceTree = "<group>"; };
+		B33EA006243544DD915DA225 /* MacEQApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacEQApp.swift; sourceTree = "<group>"; };
+		11AED2E4DA434CFDBDDE0B0D /* AudioDeviceMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioDeviceMonitor.swift; sourceTree = "<group>"; };
+		E81C580D705640428925E581 /* AudioEngineState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioEngineState.swift; sourceTree = "<group>"; };
+		3B32B221818C42DF8E717CEC /* CoreAudioHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoreAudioHelpers.swift; sourceTree = "<group>"; };
+		E95EB9E028EC4E5A81E779E9 /* ProcessTapAudioEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessTapAudioEngine.swift; sourceTree = "<group>"; };
+		27A1706401954C419A257F33 /* MacEQ.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = MacEQ.entitlements; sourceTree = "<group>"; };
+		F3EC81B874514D21A39B3F43 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		FADC50677F0949229A0C78B4 /* LaunchAtLoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginService.swift; sourceTree = "<group>"; };
+		304ACB3D410A4BD9B7A8F5D8 /* BandValueTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BandValueTextField.swift; sourceTree = "<group>"; };
+		C1C2B262520A4AD99AE79276 /* DeviceHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceHeaderView.swift; sourceTree = "<group>"; };
+		F2B0B485202C4715A7BEDFEB /* EQCurveView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EQCurveView.swift; sourceTree = "<group>"; };
+		D947D595D620474EAD7C83F7 /* EQDesignTokens.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EQDesignTokens.swift; sourceTree = "<group>"; };
+		FB100E5781C3492DA071B7F2 /* EQSlidersBankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EQSlidersBankView.swift; sourceTree = "<group>"; };
+		3EEAD40133954BEA8F4F0685 /* EqualizerPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EqualizerPopoverView.swift; sourceTree = "<group>"; };
+		BD24BFD8605F4D5AAD96131A /* FooterBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FooterBarView.swift; sourceTree = "<group>"; };
+		3D88D9379BEF429590DB7D1C /* MenuBarIconView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarIconView.swift; sourceTree = "<group>"; };
+		0761E8ADB43046C18D853206 /* ModeControlsBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModeControlsBarView.swift; sourceTree = "<group>"; };
+		F24297D8632E4380B30B0348 /* PermissionBannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionBannerView.swift; sourceTree = "<group>"; };
+		37C90CFAAD5F4E1FA60C2284 /* VerticalEQSlider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VerticalEQSlider.swift; sourceTree = "<group>"; };
+		9AFBD27114554956965AC386 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C406B695F2194D20B9AB099C /* MacEQ.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacEQ.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3A64D1392D11442A8CA15927 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				37C5D36BE5474BB5A43699CC /* MacEQCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9A0AEDBBA49A4998B862C41F = {
+			isa = PBXGroup;
+			children = (
+				FC9E081602F54B01975958CA /* Config */,
+				302D4ED4C7454127B6441DAC /* MacEQ */,
+				4B21749384A44C84B5037D85 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		4B21749384A44C84B5037D85 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C406B695F2194D20B9AB099C /* MacEQ.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		FC9E081602F54B01975958CA /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				23A0C59101E2444E8C2A5302 /* Shared.xcconfig */,
+				526C2CE4C36447338790DB1A /* Signing.local.xcconfig.example */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		302D4ED4C7454127B6441DAC /* MacEQ */ = {
+			isa = PBXGroup;
+			children = (
+				27A1706401954C419A257F33 /* MacEQ.entitlements */,
+				22473069764541519A4A1C0B /* App */,
+				1AF0F5FF9B25495A89C8E0B8 /* Audio */,
+				BFBBD56AE7AF40C9B7A89F57 /* System */,
+				43B9CA1053BE4A1DA3E76C18 /* UI */,
+				12CEC0A7B332425CB01AD83F /* Resources */,
+			);
+			path = MacEQ;
+			sourceTree = "<group>";
+		};
+		22473069764541519A4A1C0B /* App */ = {
+			isa = PBXGroup;
+			children = (
+				7B53D28C1F7F4A0EB4C1BBFD /* AppDelegate.swift */,
+				C398C4E0B83549FBA017AF8C /* EQAppController.swift */,
+				B33EA006243544DD915DA225 /* MacEQApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		1AF0F5FF9B25495A89C8E0B8 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				11AED2E4DA434CFDBDDE0B0D /* AudioDeviceMonitor.swift */,
+				E81C580D705640428925E581 /* AudioEngineState.swift */,
+				3B32B221818C42DF8E717CEC /* CoreAudioHelpers.swift */,
+				E95EB9E028EC4E5A81E779E9 /* ProcessTapAudioEngine.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		BFBBD56AE7AF40C9B7A89F57 /* System */ = {
+			isa = PBXGroup;
+			children = (
+				FADC50677F0949229A0C78B4 /* LaunchAtLoginService.swift */,
+			);
+			path = System;
+			sourceTree = "<group>";
+		};
+		43B9CA1053BE4A1DA3E76C18 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				304ACB3D410A4BD9B7A8F5D8 /* BandValueTextField.swift */,
+				C1C2B262520A4AD99AE79276 /* DeviceHeaderView.swift */,
+				F2B0B485202C4715A7BEDFEB /* EQCurveView.swift */,
+				D947D595D620474EAD7C83F7 /* EQDesignTokens.swift */,
+				FB100E5781C3492DA071B7F2 /* EQSlidersBankView.swift */,
+				3EEAD40133954BEA8F4F0685 /* EqualizerPopoverView.swift */,
+				BD24BFD8605F4D5AAD96131A /* FooterBarView.swift */,
+				3D88D9379BEF429590DB7D1C /* MenuBarIconView.swift */,
+				0761E8ADB43046C18D853206 /* ModeControlsBarView.swift */,
+				F24297D8632E4380B30B0348 /* PermissionBannerView.swift */,
+				37C90CFAAD5F4E1FA60C2284 /* VerticalEQSlider.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		12CEC0A7B332425CB01AD83F /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F3EC81B874514D21A39B3F43 /* Info.plist */,
+				9AFBD27114554956965AC386 /* Assets.xcassets */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		88B5E31F14DB47A787DE719C /* MacEQ */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B4B0E9A5D28745F6AD288E03 /* Build configuration list for PBXNativeTarget "MacEQ" */;
+			buildPhases = (
+				8F403AF76B064821B9E361E2 /* Sources */,
+				3A64D1392D11442A8CA15927 /* Frameworks */,
+				9200B93FF37B4E0C99DB5737 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacEQ;
+			packageProductDependencies = (
+				2126DFFCD10C41539D2FDFFF /* MacEQCore */,
+			);
+			productName = MacEQ;
+			productReference = C406B695F2194D20B9AB099C /* MacEQ.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		8F78CF18DC1A497EB382E91C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					88B5E31F14DB47A787DE719C = {
+						CreatedOnToolsVersion = 27.2;
+					};
+				};
+			};
+			buildConfigurationList = FA75C86221B4414F86A1EE80 /* Build configuration list for PBXProject "MacEQ" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9A0AEDBBA49A4998B862C41F;
+			packageReferences = (
+				136E80A8B5A547E4A890CDAC /* XCLocalSwiftPackageReference "Packages/MacEQCore" */,
+			);
+			productRefGroup = 4B21749384A44C84B5037D85 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				88B5E31F14DB47A787DE719C /* MacEQ */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9200B93FF37B4E0C99DB5737 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				132D86D5DCCE451D98FAC0AB /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8F403AF76B064821B9E361E2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0F8AF6D69C134F9DB3A88916 /* AppDelegate.swift in Sources */,
+				2C51008A612C46E8B12DBCE6 /* EQAppController.swift in Sources */,
+				272D21D58B67410EB49FB567 /* MacEQApp.swift in Sources */,
+				BD0B6983887F44D5980ACE5B /* AudioDeviceMonitor.swift in Sources */,
+				E897C03D22C2401AA0411A42 /* AudioEngineState.swift in Sources */,
+				168D5E8021A74714B772ECCC /* CoreAudioHelpers.swift in Sources */,
+				785F9CBBD7AB497FAF7DCEBB /* ProcessTapAudioEngine.swift in Sources */,
+				78AA53573123408FB41D6CE8 /* LaunchAtLoginService.swift in Sources */,
+				4B15B9E8C1CF4ADD9D41E942 /* BandValueTextField.swift in Sources */,
+				53052E81DA8D408FAA45DDF7 /* DeviceHeaderView.swift in Sources */,
+				F01B36E6999C4655A5800EC1 /* EQCurveView.swift in Sources */,
+				174B0BC58EC34359854BCED9 /* EQDesignTokens.swift in Sources */,
+				520CF76737FC441C8CC02E66 /* EQSlidersBankView.swift in Sources */,
+				B78CBAB878DF4B5F854FDED8 /* EqualizerPopoverView.swift in Sources */,
+				0580B7FAD5134917AEED6A3A /* FooterBarView.swift in Sources */,
+				F96939783A6A4F9ABD8E8067 /* MenuBarIconView.swift in Sources */,
+				01E41C8FD5FD486FB77C4762 /* ModeControlsBarView.swift in Sources */,
+				FF8FEA2FAA954749B70AE9A3 /* PermissionBannerView.swift in Sources */,
+				1CC2F4A2853147BB8AC6EE93 /* VerticalEQSlider.swift in Sources */,
+
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		9271DA191B73465AAA573C3C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3764BBDCD30C480884CB4601 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = YES;
+				DEAD_CODE_STRIPPING = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = NO;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				ONLY_ACTIVE_ARCH = NO;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		B2923115F3734D16A1AEE5B2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 23A0C59101E2444E8C2A5302 /* Shared.xcconfig */;
+			buildSettings = {
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+			};
+			name = Debug;
+		};
+		86FC6AC927D94179A9EE2DE4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 23A0C59101E2444E8C2A5302 /* Shared.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				COMBINE_HIDPI_IMAGES = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		FA75C86221B4414F86A1EE80 /* Build configuration list for PBXProject "MacEQ" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9271DA191B73465AAA573C3C /* Debug */,
+				3764BBDCD30C480884CB4601 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B4B0E9A5D28745F6AD288E03 /* Build configuration list for PBXNativeTarget "MacEQ" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B2923115F3734D16A1AEE5B2 /* Debug */,
+				86FC6AC927D94179A9EE2DE4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		136E80A8B5A547E4A890CDAC /* XCLocalSwiftPackageReference "Packages/MacEQCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = Packages/MacEQCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2126DFFCD10C41539D2FDFFF /* MacEQCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 136E80A8B5A547E4A890CDAC /* XCLocalSwiftPackageReference "Packages/MacEQCore" */;
+			productName = MacEQCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+	};
+	rootObject = 8F78CF18DC1A497EB382E91C /* Project object */;
+}
