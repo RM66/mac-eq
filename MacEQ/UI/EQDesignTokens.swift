@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 enum EQDesignTokens {
     static let panelWidth: CGFloat = 460
@@ -14,8 +15,10 @@ enum EQDesignTokens {
 
     static let accentBlue = Color(red: 0.23, green: 0.56, blue: 1.0)
     static let warningOrange = Color(red: 1.0, green: 0.62, blue: 0.22)
-    static let neutralGrid = Color.white.opacity(0.09)
-    static let track = Color.white.opacity(0.13)
-    static let thumb = Color.white.opacity(0.92)
-    static let secondaryText = Color.white.opacity(0.62)
+    static let neutralGrid = Color.primary.opacity(0.10)
+    static let strongGrid = Color.primary.opacity(0.26)
+    static let track = Color.primary.opacity(0.16)
+    static let thumb = Color(nsColor: .controlColor)
+    static let thumbStroke = Color.primary.opacity(0.20)
+    static let secondaryText = Color.secondary
 }

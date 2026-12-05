@@ -31,13 +31,17 @@ struct VerticalEQSlider: View {
                     .offset(y: (thumbY + height / 2) / 2 - height / 2)
 
                 Rectangle()
-                    .fill(.white.opacity(0.22))
+                    .fill(Color.primary.opacity(0.24))
                     .frame(width: 13, height: 1)
                     .position(x: geometry.size.width / 2, y: height / 2)
 
                 Circle()
-                    .fill(.clear)
+                    .fill(EQDesignTokens.thumb)
                     .frame(width: isDragging || isFocused ? 18 : 15, height: isDragging || isFocused ? 18 : 15)
+                    .overlay {
+                        Circle()
+                            .stroke(EQDesignTokens.thumbStroke, lineWidth: 0.8)
+                    }
                     .glassEffect(.regular.interactive(), in: .circle)
                     .shadow(color: .black.opacity(0.22), radius: 2, y: 1)
                     .overlay {

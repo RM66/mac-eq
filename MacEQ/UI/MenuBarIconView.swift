@@ -12,9 +12,9 @@ struct MenuBarIconView: View {
 
     private var iconName: String {
         if controller.engineState.isPermissionIssue {
-            return "slider.vertical.3"
+            return "exclamationmark.triangle"
         }
-        return controller.activeProfile.requiresProcessing ? "slider.vertical.3" : "slider.vertical.3"
+        return "slider.vertical.3"
     }
 
     private var iconColor: Color {
@@ -22,8 +22,8 @@ struct MenuBarIconView: View {
             return .red
         }
         if !controller.activeProfile.isEnabled || controller.activeProfile.isFlat {
-            return .white.opacity(0.55)
+            return .primary.opacity(0.55)
         }
-        return .white
+        return .primary
     }
 }

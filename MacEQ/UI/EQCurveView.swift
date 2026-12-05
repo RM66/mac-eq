@@ -12,10 +12,24 @@ struct EQCurveView: View {
             drawBandNodes(context: &context, size: size)
         }
         .frame(height: EQDesignTokens.curveHeight)
-        .background(.black.opacity(0.16), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .background(Color.primary.opacity(0.055), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
         .overlay {
             RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .strokeBorder(.white.opacity(0.08))
+                .strokeBorder(Color.primary.opacity(0.10), lineWidth: 0.8)
+        }
+        .overlay(alignment: .topLeading) {
+            Text("+12")
+                .font(.system(size: 8, weight: .medium, design: .rounded).monospacedDigit())
+                .foregroundStyle(.secondary)
+                .padding(.leading, 7)
+                .padding(.top, 4)
+        }
+        .overlay(alignment: .bottomLeading) {
+            Text("-12")
+                .font(.system(size: 8, weight: .medium, design: .rounded).monospacedDigit())
+                .foregroundStyle(.secondary)
+                .padding(.leading, 7)
+                .padding(.bottom, 4)
         }
     }
 
@@ -47,7 +61,7 @@ struct EQCurveView: View {
             path.addLine(to: CGPoint(x: size.width, y: y))
             context.stroke(
                 path,
-                with: .color(db == 0 ? .white.opacity(0.23) : EQDesignTokens.neutralGrid),
+                with: .color(db == 0 ? EQDesignTokens.strongGrid : EQDesignTokens.neutralGrid),
                 lineWidth: db == 0 ? 1 : 0.5
             )
         }
@@ -86,7 +100,7 @@ struct EQCurveView: View {
             let x = xPosition(frequency: frequency, width: size.width)
             var path = Path()
             path.addEllipse(in: CGRect(x: x - 2, y: size.height / 2 - 2, width: 4, height: 4))
-            context.fill(path, with: .color(.white.opacity(0.18)))
+            context.fill(path, with: .color(EQDesignTokens.accentBlue.opacity(0.48)))
         }
     }
 }

@@ -8,7 +8,7 @@ struct DeviceHeaderView: View {
         HStack(spacing: 10) {
             Image(systemName: deviceSymbol)
                 .font(.system(size: 20, weight: .medium))
-                .foregroundStyle(.white.opacity(0.88))
+                .foregroundStyle(.primary)
                 .frame(width: 30)
 
             VStack(alignment: .leading, spacing: 2) {
