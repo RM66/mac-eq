@@ -18,7 +18,10 @@ struct VerticalEQSlider: View {
         GeometryReader { geometry in
             let height = geometry.size.height
             let normalized = CGFloat((gain.decibels + 12) / 24)
-            let thumbY = height - normalized * height
+            let thumbDiameter: CGFloat = isDragging || isFocused ? 18 : 15
+            let thumbInset = thumbDiameter / 2 + 1
+            let thumbTravelHeight = max(1, height - thumbInset * 2)
+            let thumbY = height - thumbInset - normalized * thumbTravelHeight
 
             ZStack(alignment: .center) {
                 Capsule()
@@ -37,7 +40,7 @@ struct VerticalEQSlider: View {
 
                 Circle()
                     .fill(EQDesignTokens.thumb)
-                    .frame(width: isDragging || isFocused ? 18 : 15, height: isDragging || isFocused ? 18 : 15)
+                    .frame(width: thumbDiameter, height: thumbDiameter)
                     .overlay {
                         Circle()
                             .stroke(EQDesignTokens.thumbStroke, lineWidth: 0.8)
@@ -62,7 +65,7 @@ struct VerticalEQSlider: View {
                             dragStartY = value.startLocation.y
                             onInteractionStart()
                         }
-                        var delta = Double((dragStartY - value.location.y) / max(1, height)) * 24.0
+                        var delta = Double((dragStartY - value.location.y) / max(1, thumbTravelHeight)) * 24.0
                         if NSEvent.modifierFlags.contains(.option) || NSEvent.modifierFlags.contains(.shift) {
                             delta *= 0.2
                         }
