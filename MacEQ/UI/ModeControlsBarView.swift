@@ -11,6 +11,8 @@ struct ModeControlsBarView: View {
                 Text("10 Bands").tag(BandMode.ten)
             }
             .pickerStyle(.segmented)
+            .labelsHidden()
+            .accessibilityLabel("Band mode")
             .frame(width: 176)
 
             Spacer()
