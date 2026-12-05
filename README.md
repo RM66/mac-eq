@@ -136,7 +136,7 @@ Important implementation points:
 - The app excludes itself by both process object ID and bundle ID to avoid an acoustic feedback loop.
 - The aggregate device is private and uses `kAudioAggregateDeviceTapAutoStartKey`.
 - The engine distinguishes `waitingForAudio` from permission denial because an autostarted tap legitimately produces no callbacks when no process is emitting audio.
-- Flat all-zero EQ and bypass both use deferred teardown, approximately three seconds, so the private tap does not run unnecessarily.
+- Flat all-zero EQ uses deferred teardown of approximately three seconds. Manual bypass uses a short 150 ms teardown delay so the wet/dry fade can finish without an unexpected delayed click.
 - Starting a slider interaction can start the engine before a non-zero gain appears.
 - Automatic gain compensation estimates the EQ curve's pink-noise power gain and applies a smoothed negative output trim with a 20% safety margin. This prevents hard clipping without dynamically changing the loudness of the source material; large boosts therefore become quieter instead of crackling.
 

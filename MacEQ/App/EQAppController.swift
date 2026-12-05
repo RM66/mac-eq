@@ -233,8 +233,9 @@ final class EQAppController {
             return
         }
 
+        let teardownDelay: Duration = activeProfile.isEnabled ? .seconds(3) : .milliseconds(150)
         idleTeardownTask = Task { @MainActor in
-            try? await Task.sleep(for: .seconds(3))
+            try? await Task.sleep(for: teardownDelay)
             guard !Task.isCancelled else { return }
             if !activeProfile.requiresProcessing {
                 engine.stop()
