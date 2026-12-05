@@ -5,13 +5,14 @@ MacEQ is a native macOS 26+ menu-bar equalizer. It applies a system-wide 5- or 1
 ## Features
 
 - Menu-bar-only app (`LSUIElement`), English SwiftUI interface
-- 5-band mode: 64, 250, 1k, 4k, 16k Hz
-- 10-band mode: 32, 64, 125, 250, 500, 1k, 2k, 4k, 8k, 16k Hz
+- 5-band mode: 64, 250, 1k, 4k, 14k Hz
+- 10-band mode: 32, 64, 125, 250, 500, 1k, 2k, 4k, 8k, 14k Hz
+- Low-shelf first band, high-shelf last band (gentle 0.8 shelf slope), and peaking filters for the interior bands
 - Gain range ±12 dB in 0.1 dB steps
 - Mathematically lossless 5 → 10 → 5 interpolation
 - Exact persistent restoration for an unedited 10 → 5 → 10 round trip
 - Per-output-device profiles, including device data-source identity
-- Real-time RBJ peaking filters, parameter smoothing, crossfades, and soft limiting
+- Real-time RBJ shelving/peaking filters, parameter smoothing, crossfades, and soft limiting
 - Device-specific Process Tap for the current default output device
 - Private aggregate device with tap autostart and drift compensation
 - Deferred engine teardown for bypassed or flat EQ
@@ -121,7 +122,7 @@ EQAppController (MainActor)
 TripleBuffer (lock-free single-writer/single-reader handoff)
         │ read on the Core Audio realtime thread
         ▼
-EQDSPProcessor ── RBJ peaking biquads + smoothing + soft limiter
+EQDSPProcessor ── RBJ shelving/peaking biquads + smoothing + soft limiter
         ▲
 ProcessTapAudioEngine
         │

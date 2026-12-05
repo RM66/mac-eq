@@ -7,8 +7,7 @@ public struct BiquadFilterBank: Sendable {
     private var z1: [Double]
     private var z2: [Double]
     private var coefficients: [BiquadCoefficients]
-    private var qFactors: [Double]
-    private var frequenciesHz: [Double]
+    private var filterMode: BandMode
     private var sampleRate: Double
 
     public private(set) var bandCount: Int
@@ -17,8 +16,7 @@ public struct BiquadFilterBank: Sendable {
         z1 = Array(repeating: 0, count: Self.maxBands * Self.maxChannels)
         z2 = Array(repeating: 0, count: Self.maxBands * Self.maxChannels)
         coefficients = Array(repeating: .unity, count: Self.maxBands)
-        qFactors = Array(repeating: 1, count: Self.maxBands)
-        frequenciesHz = Array(repeating: 1_000, count: Self.maxBands)
+        filterMode = .ten
         sampleRate = 48_000
         bandCount = 0
     }
@@ -30,20 +28,17 @@ public struct BiquadFilterBank: Sendable {
     ) {
         let count = min(Self.maxBands, mode.bandCount, gainsDB.count)
         bandCount = count
+        filterMode = mode
         self.sampleRate = sampleRate
 
         for index in 0..<Self.maxBands {
             coefficients[index] = .unity
-            if index < count {
-                frequenciesHz[index] = mode.frequency(at: index)
-                qFactors[index] = mode.qFactor
-            }
         }
 
         for index in 0..<count {
-            coefficients[index] = BiquadCoefficients.peakingEQ(
-                frequencyHz: frequenciesHz[index],
-                qFactor: qFactors[index],
+            coefficients[index] = BiquadCoefficients.bandFilter(
+                mode: mode,
+                bandIndex: index,
                 gainDB: gainsDB[index],
                 sampleRate: sampleRate
             )
@@ -55,9 +50,9 @@ public struct BiquadFilterBank: Sendable {
         guard index >= 0, index < bandCount else {
             return
         }
-        coefficients[index] = BiquadCoefficients.peakingEQ(
-            frequencyHz: frequenciesHz[index],
-            qFactor: qFactors[index],
+        coefficients[index] = BiquadCoefficients.bandFilter(
+            mode: filterMode,
+            bandIndex: index,
             gainDB: gainDB,
             sampleRate: sampleRate
         )

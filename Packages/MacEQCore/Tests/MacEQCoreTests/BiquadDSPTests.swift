@@ -67,7 +67,7 @@ final class BiquadDSPTests: XCTestCase {
         XCTAssertLessThan(maxError, 1e-7)
     }
 
-    func testPeakingFiltersMatchExpectedGainAtCenterFrequencies() {
+    func testBandFiltersMatchExpectedGainAtCenterFrequencies() {
         let sampleRate = 48_000.0
         let frameCount = 96_000
 
@@ -98,12 +98,13 @@ final class BiquadDSPTests: XCTestCase {
                 abs($0.frequencyHz - frequency) < abs($1.frequencyHz - frequency)
             })
 
-            XCTAssertEqual(measuredGainDB, 6.0, accuracy: 0.25, "band \(band)")
+            let expectedGainDB = BandMode.five.filterKind(at: band) == .peaking ? 6.0 : 3.0
+            XCTAssertEqual(measuredGainDB, expectedGainDB, accuracy: 0.25, "band \(band)")
             XCTAssertEqual(nearest?.magnitudeDB ?? 0, measuredGainDB, accuracy: 0.25, "band \(band)")
         }
     }
 
-    func testHighBandIsActiveAtExternalHeadphoneSampleRate() {
+    func testHighShelfIsActiveAtExternalHeadphoneSampleRate() {
         let sampleRate = 44_100.0
         let frameCount = 88_200
 
@@ -116,7 +117,7 @@ final class BiquadDSPTests: XCTestCase {
             bank.configure(mode: mode, gainsDB: gains, sampleRate: sampleRate)
 
             let input = sineWave(
-                frequency: mode.frequency(at: highBandIndex),
+                frequency: 20_000,
                 sampleRate: sampleRate,
                 frameCount: frameCount,
                 amplitude: 0.1
@@ -129,6 +130,34 @@ final class BiquadDSPTests: XCTestCase {
             let amplitude = steadyStateAmplitude(output[(frameCount / 2)..<frameCount])
             let measuredGainDB = 20.0 * log10(amplitude / 0.1)
             XCTAssertEqual(measuredGainDB, 6.0, accuracy: 0.25, "\(mode) high band")
+        }
+    }
+
+    func testShelfFiltersReachFullGainAwayFromCornerFrequency() {
+        let sampleRate = 44_100.0
+
+        for mode in [BandMode.five, BandMode.ten] {
+            let lowShelf = BiquadCoefficients.bandFilter(
+                mode: mode,
+                bandIndex: 0,
+                gainDB: 6.0,
+                sampleRate: sampleRate
+            )
+            let highBandIndex = mode.bandCount - 1
+            let highShelf = BiquadCoefficients.bandFilter(
+                mode: mode,
+                bandIndex: highBandIndex,
+                gainDB: 6.0,
+                sampleRate: sampleRate
+            )
+
+            XCTAssertEqual(lowShelf.magnitudeDB(at: mode.frequency(at: 0), sampleRate: sampleRate), 3.0, accuracy: 0.1)
+            XCTAssertEqual(lowShelf.magnitudeDB(at: 5.0, sampleRate: sampleRate), 6.0, accuracy: 0.1)
+            XCTAssertEqual(lowShelf.magnitudeDB(at: 1_000.0, sampleRate: sampleRate), 0.0, accuracy: 0.1)
+
+            XCTAssertEqual(highShelf.magnitudeDB(at: mode.frequency(at: highBandIndex), sampleRate: sampleRate), 3.0, accuracy: 0.1)
+            XCTAssertEqual(highShelf.magnitudeDB(at: 20_000.0, sampleRate: sampleRate), 6.0, accuracy: 0.3)
+            XCTAssertEqual(highShelf.magnitudeDB(at: 1_000.0, sampleRate: sampleRate), 0.0, accuracy: 0.1)
         }
     }
 

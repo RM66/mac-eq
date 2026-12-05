@@ -24,10 +24,10 @@ public enum FrequencyResponseEvaluator {
         precondition(maximumFrequencyHz > minimumFrequencyHz)
 
         let normalizedGains = BandModeInterpolator.normalizedGains(gains, for: mode)
-        let coefficients = zip(mode.frequenciesHz, normalizedGains).map { frequency, gain in
-            BiquadCoefficients.peakingEQ(
-                frequencyHz: frequency,
-                qFactor: mode.qFactor,
+        let coefficients = normalizedGains.enumerated().map { index, gain in
+            BiquadCoefficients.bandFilter(
+                mode: mode,
+                bandIndex: index,
                 gainDB: gain.decibels,
                 sampleRate: sampleRate
             )
