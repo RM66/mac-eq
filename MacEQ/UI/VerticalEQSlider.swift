@@ -72,10 +72,13 @@ struct VerticalEQSlider: View {
                         isDragging = false
                     }
             )
-            .onTapGesture(count: 2) {
-                onInteractionStart()
-                onGainChange(.zero)
-            }
+            .simultaneousGesture(
+                TapGesture(count: 2)
+                    .onEnded {
+                        onInteractionStart()
+                        onGainChange(.zero)
+                    }
+            )
         }
         .frame(width: EQDesignTokens.sliderWidth, height: EQDesignTokens.sliderHeight)
         .focusable()
