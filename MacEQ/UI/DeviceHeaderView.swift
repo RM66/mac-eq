@@ -1,16 +1,10 @@
 import SwiftUI
-import CoreAudio
 
 struct DeviceHeaderView: View {
     let controller: EQAppController
 
     var body: some View {
         HStack(spacing: 10) {
-            Image(systemName: deviceSymbol)
-                .font(.system(size: 20, weight: .medium))
-                .foregroundStyle(.primary)
-                .frame(width: 30)
-
             VStack(alignment: .leading, spacing: 2) {
                 Text(controller.activeDevice?.name ?? "No Output Device")
                     .font(.headline)
@@ -49,23 +43,4 @@ struct DeviceHeaderView: View {
         return "\(rateText) • \(controller.engineState.userFacingDescription)"
     }
 
-    private var deviceSymbol: String {
-        guard let type = controller.activeDevice?.transportType else {
-            return "speaker.slash"
-        }
-        switch type {
-        case kAudioDeviceTransportTypeBluetooth, kAudioDeviceTransportTypeBluetoothLE:
-            return "headphones"
-        case kAudioDeviceTransportTypeBuiltIn:
-            return "speaker.wave.2"
-        case kAudioDeviceTransportTypeUSB:
-            return "cable.connector"
-        case kAudioDeviceTransportTypeHDMI, kAudioDeviceTransportTypeDisplayPort:
-            return "tv"
-        case kAudioDeviceTransportTypeAirPlay:
-            return "airplayaudio"
-        default:
-            return "speaker"
-        }
-    }
 }

@@ -13,17 +13,9 @@ struct ModeControlsBarView: View {
             .pickerStyle(.segmented)
             .labelsHidden()
             .accessibilityLabel("Band mode")
-            .frame(width: 176)
+            .frame(width: 176, alignment: .leading)
 
             Spacer()
-
-            if controller.activeProfile.bandMode == .five,
-               controller.activeProfile.exactTenBandSnapshot != nil {
-                Label("Original 10-band curve saved", systemImage: "checkmark.circle")
-                    .font(.caption2)
-                    .foregroundStyle(EQDesignTokens.secondaryText)
-                    .lineLimit(1)
-            }
 
             Button("Reset") {
                 controller.resetCurrentDevice()
