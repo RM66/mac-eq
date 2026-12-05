@@ -7,9 +7,18 @@ struct BandValueTextField: View {
     let onInteractionStart: () -> Void
     let onCommit: (EQGain) -> Void
 
-    @State private var text = ""
-    @State private var lastValidGain = EQGain.zero
+    @State private var text: String
+    @State private var lastValidGain: EQGain
     @FocusState private var isFocused: Bool
+
+    init(gain: EQGain, label: String, onInteractionStart: @escaping () -> Void, onCommit: @escaping (EQGain) -> Void) {
+        self.gain = gain
+        self.label = label
+        self.onInteractionStart = onInteractionStart
+        self.onCommit = onCommit
+        _text = State(initialValue: gain.formatted)
+        _lastValidGain = State(initialValue: gain)
+    }
 
     var body: some View {
         TextField("dB", text: $text)

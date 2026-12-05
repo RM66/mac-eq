@@ -31,7 +31,6 @@ struct EqualizerPopoverView: View {
             }
         }
         .animation(.easeInOut(duration: 0.18), value: showsKeyboardHelp)
-        .animation(.easeInOut(duration: 0.18), value: controller.activeProfile.bandMode)
         .onAppear {
             controller.refreshLaunchAtLoginStatus()
         }

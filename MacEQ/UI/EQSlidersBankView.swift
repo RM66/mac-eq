@@ -35,6 +35,7 @@ struct EQSlidersBankView: View {
                     }
                 }
                 .frame(width: columnWidth)
+                .id("\(controller.activeProfile.bandMode.rawValue)-\(index)")
             }
         }
         .frame(maxWidth: .infinity)
