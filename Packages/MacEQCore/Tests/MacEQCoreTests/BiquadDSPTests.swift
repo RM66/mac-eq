@@ -103,6 +103,35 @@ final class BiquadDSPTests: XCTestCase {
         }
     }
 
+    func testHighBandIsActiveAtExternalHeadphoneSampleRate() {
+        let sampleRate = 44_100.0
+        let frameCount = 88_200
+
+        for mode in [BandMode.five, BandMode.ten] {
+            var gains = Array(repeating: 0.0, count: 10)
+            let highBandIndex = mode.bandCount - 1
+            gains[highBandIndex] = 6.0
+
+            var bank = BiquadFilterBank()
+            bank.configure(mode: mode, gainsDB: gains, sampleRate: sampleRate)
+
+            let input = sineWave(
+                frequency: mode.frequency(at: highBandIndex),
+                sampleRate: sampleRate,
+                frameCount: frameCount,
+                amplitude: 0.1
+            )
+            var output = Array(repeating: 0.0, count: frameCount)
+            for frame in 0..<frameCount {
+                output[frame] = bank.processSample(input[frame], channel: 0)
+            }
+
+            let amplitude = steadyStateAmplitude(output[(frameCount / 2)..<frameCount])
+            let measuredGainDB = 20.0 * log10(amplitude / 0.1)
+            XCTAssertEqual(measuredGainDB, 6.0, accuracy: 0.25, "\(mode) high band")
+        }
+    }
+
     func testNyquistGuardKeepsBluetoothSCOSetupStable() {
         var bank = BiquadFilterBank()
         bank.configure(
