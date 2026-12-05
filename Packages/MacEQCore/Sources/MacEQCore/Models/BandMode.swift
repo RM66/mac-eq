@@ -45,7 +45,7 @@ public enum BandMode: String, Codable, CaseIterable, Hashable, Sendable {
     }
 
     public var shelfSlope: Double {
-        0.8
+        1.0
     }
 
     public func filterKind(at index: Int) -> FilterKind {
@@ -57,6 +57,18 @@ public enum BandMode: String, Codable, CaseIterable, Hashable, Sendable {
             return .highShelf
         }
         return .peaking
+    }
+
+    public func filterFrequency(at index: Int) -> Double {
+        let frequencies = frequenciesHz
+        switch filterKind(at: index) {
+        case .lowShelf:
+            return (frequencies[0] * frequencies[1]).squareRoot()
+        case .highShelf:
+            return (frequencies[bandCount - 1] * frequencies[bandCount - 2]).squareRoot()
+        case .peaking:
+            return frequency(at: index)
+        }
     }
 
     public func frequency(at index: Int) -> Double {

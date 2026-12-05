@@ -132,7 +132,7 @@ public struct BiquadCoefficients: Equatable, Sendable {
         gainDB: Double,
         sampleRate: Double
     ) -> BiquadCoefficients {
-        let frequencyHz = mode.frequency(at: bandIndex)
+        let frequencyHz = mode.filterFrequency(at: bandIndex)
         switch mode.filterKind(at: bandIndex) {
         case .lowShelf:
             return lowShelf(

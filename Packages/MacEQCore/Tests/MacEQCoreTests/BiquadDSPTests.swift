@@ -98,8 +98,12 @@ final class BiquadDSPTests: XCTestCase {
                 abs($0.frequencyHz - frequency) < abs($1.frequencyHz - frequency)
             })
 
-            let expectedGainDB = BandMode.five.filterKind(at: band) == .peaking ? 6.0 : 3.0
-            XCTAssertEqual(measuredGainDB, expectedGainDB, accuracy: 0.25, "band \(band)")
+            if BandMode.five.filterKind(at: band) == .peaking {
+                XCTAssertEqual(measuredGainDB, 6.0, accuracy: 0.25, "band \(band)")
+            } else {
+                XCTAssertGreaterThan(measuredGainDB, 4.5, "band \(band)")
+                XCTAssertLessThan(measuredGainDB, 6.1, "band \(band)")
+            }
             XCTAssertEqual(nearest?.magnitudeDB ?? 0, measuredGainDB, accuracy: 0.25, "band \(band)")
         }
     }
@@ -151,13 +155,37 @@ final class BiquadDSPTests: XCTestCase {
                 sampleRate: sampleRate
             )
 
-            XCTAssertEqual(lowShelf.magnitudeDB(at: mode.frequency(at: 0), sampleRate: sampleRate), 3.0, accuracy: 0.1)
+            XCTAssertEqual(lowShelf.magnitudeDB(at: mode.filterFrequency(at: 0), sampleRate: sampleRate), 3.0, accuracy: 0.1)
+            XCTAssertGreaterThan(lowShelf.magnitudeDB(at: mode.frequency(at: 0), sampleRate: sampleRate), 4.5)
             XCTAssertEqual(lowShelf.magnitudeDB(at: 5.0, sampleRate: sampleRate), 6.0, accuracy: 0.1)
             XCTAssertEqual(lowShelf.magnitudeDB(at: 1_000.0, sampleRate: sampleRate), 0.0, accuracy: 0.1)
 
-            XCTAssertEqual(highShelf.magnitudeDB(at: mode.frequency(at: highBandIndex), sampleRate: sampleRate), 3.0, accuracy: 0.1)
+            XCTAssertEqual(highShelf.magnitudeDB(at: mode.filterFrequency(at: highBandIndex), sampleRate: sampleRate), 3.0, accuracy: 0.1)
+            XCTAssertGreaterThan(highShelf.magnitudeDB(at: mode.frequency(at: highBandIndex), sampleRate: sampleRate), 4.5)
             XCTAssertEqual(highShelf.magnitudeDB(at: 20_000.0, sampleRate: sampleRate), 6.0, accuracy: 0.3)
             XCTAssertEqual(highShelf.magnitudeDB(at: 1_000.0, sampleRate: sampleRate), 0.0, accuracy: 0.1)
+        }
+    }
+
+    func testUniformMaximumBoostDoesNotCreateCrossoverDropouts() {
+        for mode in [BandMode.five, BandMode.ten] {
+            let boosted = FrequencyResponseEvaluator.evaluate(
+                mode: mode,
+                gains: Array(repeating: EQGain(decibels: 12.0), count: mode.bandCount),
+                sampleRate: 44_100,
+                pointCount: 2_000
+            )
+            let minimumBoost = boosted.map(\.magnitudeDB).min() ?? 0
+            XCTAssertGreaterThan(minimumBoost, 11.8, "\(mode) minimum boost")
+
+            let attenuated = FrequencyResponseEvaluator.evaluate(
+                mode: mode,
+                gains: Array(repeating: EQGain(decibels: -12.0), count: mode.bandCount),
+                sampleRate: 44_100,
+                pointCount: 2_000
+            )
+            let maximumAttenuatedResponse = attenuated.map(\.magnitudeDB).max() ?? 0
+            XCTAssertLessThan(maximumAttenuatedResponse, -11.8, "\(mode) maximum attenuated response")
         }
     }
 

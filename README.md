@@ -7,7 +7,7 @@ MacEQ is a native macOS 26+ menu-bar equalizer. It applies a system-wide 5- or 1
 - Menu-bar-only app (`LSUIElement`), English SwiftUI interface
 - 5-band mode: 64, 250, 1k, 4k, 14k Hz
 - 10-band mode: 32, 64, 125, 250, 500, 1k, 2k, 4k, 8k, 14k Hz
-- Low-shelf first band, high-shelf last band (gentle 0.8 shelf slope), and peaking filters for the interior bands
+- Low-shelf first band, high-shelf last band, and peaking filters for the interior bands; shelf transitions are centered toward the neighboring band to avoid crossover gaps
 - Gain range ±12 dB in 0.1 dB steps
 - Mathematically lossless 5 → 10 → 5 interpolation
 - Exact persistent restoration for an unedited 10 → 5 → 10 round trip
