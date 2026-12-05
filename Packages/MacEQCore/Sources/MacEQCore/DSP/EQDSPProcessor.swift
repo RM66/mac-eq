@@ -10,6 +10,7 @@ public final class EQDSPProcessor: @unchecked Sendable {
     private let sampleRate: Double
     private let maxFrames: Int
     private let gainSmoothingAlpha: Double
+    private let outputGainSmoothingAlpha: Double
     private let smoothingBlockFrames = 32
     private let transitionTotalFrames: Int
     private let wetMixStep: Double
@@ -30,6 +31,8 @@ public final class EQDSPProcessor: @unchecked Sendable {
     private var coefficientFrameCounter = 0
     private var wetMix: Double
     private var targetWetMix: Double
+    private var currentOutputGainLinear: Double
+    private var targetOutputGainLinear: Double
     private var limiter: SoftLimiter
 
     private var scratchWet: [Double]
@@ -46,6 +49,7 @@ public final class EQDSPProcessor: @unchecked Sendable {
         transitionTotalFrames = max(1, Int((0.015 * sampleRate).rounded()))
         wetMixStep = 1.0 / Double(max(1, Int((0.015 * sampleRate).rounded())))
         gainSmoothingAlpha = 1.0 - exp(-(32.0 / sampleRate) / 0.012)
+        outputGainSmoothingAlpha = 1.0 - exp(-1.0 / (0.025 * sampleRate))
 
         let initialSnapshot = parameterBuffer.read()
         currentSnapshot = initialSnapshot
@@ -59,6 +63,8 @@ public final class EQDSPProcessor: @unchecked Sendable {
 
         wetMix = 0.0
         targetWetMix = initialSnapshot.isEnabled ? 1.0 : 0.0
+        currentOutputGainLinear = Self.linearOutputGain(for: initialSnapshot.outputTrimDB)
+        targetOutputGainLinear = currentOutputGainLinear
         limiter = SoftLimiter(sampleRate: sampleRate)
         scratchWet = Array(repeating: 0, count: self.maxFrames * Self.maxChannels)
         scratchDry = Array(repeating: 0, count: self.maxFrames * Self.maxChannels)
@@ -121,6 +127,7 @@ public final class EQDSPProcessor: @unchecked Sendable {
                     let transition = processTransitionSample(dry, channel: channel)
                     wet = wet * (1.0 - transitionMix) + transition * transitionMix
                 }
+                wet *= currentOutputGainLinear
 
                 let scratchIndex = localFrame * Self.maxChannels + channel
                 scratchWet[scratchIndex] = wet
@@ -151,6 +158,7 @@ public final class EQDSPProcessor: @unchecked Sendable {
 
     private func applySnapshot(_ snapshot: EQParameterSnapshot) {
         targetWetMix = snapshot.isEnabled ? 1.0 : 0.0
+        targetOutputGainLinear = Self.linearOutputGain(for: snapshot.outputTrimDB)
 
         for index in 0..<10 {
             targetGainsDB[index] = snapshot.gain(at: index)
@@ -209,6 +217,13 @@ public final class EQDSPProcessor: @unchecked Sendable {
             wetMix = max(targetWetMix, wetMix - wetMixStep)
         }
 
+        let outputGainDifference = targetOutputGainLinear - currentOutputGainLinear
+        if abs(outputGainDifference) < 0.000001 {
+            currentOutputGainLinear = targetOutputGainLinear
+        } else {
+            currentOutputGainLinear += outputGainDifference * outputGainSmoothingAlpha
+        }
+
         if transitionActive {
             transitionProgressFrames += 1
             if transitionProgressFrames >= transitionTotalFrames {
@@ -253,6 +268,13 @@ public final class EQDSPProcessor: @unchecked Sendable {
         } else {
             bankB.updateBand(band, gainDB: gainDB)
         }
+    }
+
+    private static func linearOutputGain(for trimDB: Double) -> Double {
+        guard trimDB.isFinite else {
+            return 1.0
+        }
+        return pow(10.0, max(-24.0, min(0.0, trimDB)) / 20.0)
     }
 
     private func processPrimarySample(_ input: Double, channel: Int) -> Double {

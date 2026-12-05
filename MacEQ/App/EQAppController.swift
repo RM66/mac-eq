@@ -203,7 +203,12 @@ final class EQAppController {
                 bandMode: activeProfile.bandMode,
                 isEnabled: activeProfile.isEnabled,
                 gains: activeProfile.gains,
-                generation: generation
+                generation: generation,
+                outputTrimDB: AutomaticGainCompensation.outputTrimDB(
+                    mode: activeProfile.bandMode,
+                    gains: activeProfile.gains,
+                    sampleRate: activeDevice?.sampleRate ?? 48_000
+                )
             )
         )
     }

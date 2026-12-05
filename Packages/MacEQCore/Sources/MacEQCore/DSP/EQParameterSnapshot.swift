@@ -3,6 +3,7 @@ import Foundation
 public struct EQParameterSnapshot: Sendable, Equatable {
     public var bandMode: BandMode
     public var isEnabled: Bool
+    public var outputTrimDB: Double
     public var gainsDB: (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double)
     public var generation: UInt64
 
@@ -10,15 +11,23 @@ public struct EQParameterSnapshot: Sendable, Equatable {
         bandMode: BandMode,
         isEnabled: Bool,
         gainsDB: (Double, Double, Double, Double, Double, Double, Double, Double, Double, Double),
-        generation: UInt64
+        generation: UInt64,
+        outputTrimDB: Double = 0
     ) {
         self.bandMode = bandMode
         self.isEnabled = isEnabled
+        self.outputTrimDB = outputTrimDB
         self.gainsDB = gainsDB
         self.generation = generation
     }
 
-    public init(bandMode: BandMode, isEnabled: Bool, gains: [EQGain], generation: UInt64) {
+    public init(
+        bandMode: BandMode,
+        isEnabled: Bool,
+        gains: [EQGain],
+        generation: UInt64,
+        outputTrimDB: Double = 0
+    ) {
         let normalized = BandModeInterpolator.normalizedGains(gains, for: bandMode)
         var values = Array(repeating: 0.0, count: 10)
         for index in normalized.indices {
@@ -31,7 +40,8 @@ public struct EQParameterSnapshot: Sendable, Equatable {
                 values[0], values[1], values[2], values[3], values[4],
                 values[5], values[6], values[7], values[8], values[9]
             ),
-            generation: generation
+            generation: generation,
+            outputTrimDB: outputTrimDB
         )
     }
 
@@ -63,6 +73,7 @@ public struct EQParameterSnapshot: Sendable, Equatable {
     public static func == (lhs: EQParameterSnapshot, rhs: EQParameterSnapshot) -> Bool {
         lhs.bandMode == rhs.bandMode
             && lhs.isEnabled == rhs.isEnabled
+            && lhs.outputTrimDB == rhs.outputTrimDB
             && lhs.generation == rhs.generation
             && lhs.gainsDB.0 == rhs.gainsDB.0
             && lhs.gainsDB.1 == rhs.gainsDB.1

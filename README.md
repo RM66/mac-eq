@@ -12,7 +12,7 @@ MacEQ is a native macOS 26+ menu-bar equalizer. It applies a system-wide 5- or 1
 - Mathematically lossless 5 → 10 → 5 interpolation
 - Exact persistent restoration for an unedited 10 → 5 → 10 round trip
 - Per-output-device profiles, including device data-source identity
-- Real-time RBJ shelving/peaking filters, parameter smoothing, crossfades, and soft limiting
+- Real-time RBJ shelving/peaking filters, parameter smoothing, crossfades, automatic gain compensation, and soft limiting
 - Device-specific Process Tap for the current default output device
 - Private aggregate device with tap autostart and drift compensation
 - Deferred engine teardown for bypassed or flat EQ
@@ -122,7 +122,7 @@ EQAppController (MainActor)
 TripleBuffer (lock-free single-writer/single-reader handoff)
         │ read on the Core Audio realtime thread
         ▼
-EQDSPProcessor ── RBJ shelving/peaking biquads + smoothing + soft limiter
+EQDSPProcessor ── RBJ shelving/peaking biquads + smoothing + automatic gain + soft limiter
         ▲
 ProcessTapAudioEngine
         │
@@ -138,6 +138,7 @@ Important implementation points:
 - The engine distinguishes `waitingForAudio` from permission denial because an autostarted tap legitimately produces no callbacks when no process is emitting audio.
 - Flat all-zero EQ and bypass both use deferred teardown, approximately three seconds, so the private tap does not run unnecessarily.
 - Starting a slider interaction can start the engine before a non-zero gain appears.
+- Automatic gain compensation estimates the EQ curve's pink-noise power gain and applies a smoothed negative output trim with a 20% safety margin. This prevents hard clipping without dynamically changing the loudness of the source material; large boosts therefore become quieter instead of crackling.
 
 ## Repository layout
 
