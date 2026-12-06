@@ -4,6 +4,12 @@ MacEQ is a native macOS 26+ menu-bar equalizer. It applies a system-wide 5- or 1
 
 ![MacEQ demo showing automatic per-device profiles and band mode switching](docs/demo.gif)
 
+## Download
+
+Download the latest release: [MacEQ-macOS.zip](https://github.com/RM66/mac-eq/releases/latest)
+
+The app is locally signed and not notarized. After downloading, macOS may require you to approve it manually in **System Settings → Privacy & Security** before the first launch.
+
 ## Features
 
 - Menu-bar-only app (`LSUIElement`), English SwiftUI interface
