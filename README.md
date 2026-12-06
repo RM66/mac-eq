@@ -2,6 +2,8 @@
 
 MacEQ is a native macOS 26+ menu-bar equalizer. It applies a system-wide 5- or 10-band graphic EQ to audio playing through the current default output device using Core Audio Process Taps. It does not install a kernel extension, HAL audio driver, or virtual device and does not require administrator privileges.
 
+![MacEQ demo showing automatic per-device profiles and band mode switching](docs/demo.gif)
+
 ## Features
 
 - Menu-bar-only app (`LSUIElement`), English SwiftUI interface
@@ -148,6 +150,7 @@ MacEQ/                 macOS app sources, resources, entitlements
 Packages/MacEQCore/    standalone Swift package with DSP, models, interpolation, storage
 Config/                shared and local signing xcconfig files
 Scripts/               build, test, and release packaging helpers
+docs/                  documentation assets, including the README demo animation
 ```
 
 ## Manual hardware validation checklist
